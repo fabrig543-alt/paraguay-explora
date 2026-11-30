@@ -1,0 +1,7 @@
+{
+  "name": "paraguay-explora",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
