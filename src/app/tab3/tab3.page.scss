@@ -1,0 +1,432 @@
+/* =========================================
+   PARAGUAY EXPLORA
+   FAVORITOS - MAPA VIKINGO
+========================================= */
+
+// Variables de colores utilizadas en esta pestaña.
+:host {
+  --color-pergamino: #e5d0a9;
+  --color-papel: #fff5e5;
+  --color-texto: #493b2b;
+  --color-coral: #d94a55;
+  --color-coral-oscuro: #b83243;
+  --color-dorado: #bd8a32;
+  --color-bosque: #315c43;
+}
+
+/* =========================================
+   FONDO ILUSTRADO DEL MAPA
+========================================= */
+
+// Fondo ilustrado con una capa para mejorar la lectura.
+ion-content {
+  --background:
+    linear-gradient(
+      rgba(224, 194, 148, 0.30),
+      rgba(224, 194, 148, 0.30)
+    ),
+    url('/assets/images/paraguay-explora-mapa-vikingo.png')
+    center center / cover;
+
+  --padding-bottom: 110px;
+}
+
+// Tipografía del encabezado superior.
+ion-toolbar ion-title {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   PRESENTACIÓN DE FAVORITOS
+========================================= */
+
+// Panel principal de la sección de favoritos.
+.favoritos-intro {
+  position: relative;
+  overflow: hidden;
+  margin: 18px 15px 22px;
+  padding: 28px 23px;
+  border-radius: 25px;
+  color: #fff8e8;
+
+  background: linear-gradient(
+    135deg,
+    #a63b48,
+    #c64d58,
+    #a93648
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 9px 23px rgba(120, 45, 48, 0.25);
+
+  // Corazón decorativo del panel.
+  &::after {
+    content: '♥';
+    position: absolute;
+    right: 15px;
+    bottom: -42px;
+    color: rgba(255, 255, 255, 0.12);
+    font-size: 155px;
+    transform: rotate(-15deg);
+    pointer-events: none;
+  }
+
+  // Texto pequeño superior.
+  .subtitulo {
+    position: relative;
+    z-index: 1;
+    color: #ffe5b1;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  // Título principal.
+  h1 {
+    position: relative;
+    z-index: 1;
+    margin: 12px 0;
+    color: #fffaf0;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+  }
+
+  // Descripción con tamaño y legibilidad mejorados.
+  p {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0;
+    color: rgba(255, 248, 232, 0.98);
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.75;
+  }
+}
+
+/* =========================================
+   CONTENEDOR Y TÍTULO
+========================================= */
+
+// Cuadrícula principal: cuatro columnas en pantallas grandes.
+.favoritos-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 5px 13px 30px;
+
+  // Título con fondo claro para destacarlo del mapa.
+  h2 {
+    grid-column: 1 / -1;
+    width: fit-content;
+    max-width: 100%;
+    margin: 9px 3px;
+    padding: 10px 14px;
+    color: #493b2b;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 900;
+    border-radius: 12px;
+    background: rgba(255, 245, 229, 0.96);
+    box-shadow: 0 3px 10px rgba(65, 49, 27, 0.12);
+  }
+}
+
+/* =========================================
+   TARJETAS DE FAVORITOS
+========================================= */
+
+// Apariencia de cada tarjeta guardada.
+.favoritos-container ion-card {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(137, 101, 52, 0.23);
+  border-radius: 19px;
+  background: var(--color-papel);
+  box-shadow:
+    0 6px 16px rgba(76, 55, 29, 0.14),
+    0 2px 5px rgba(76, 55, 29, 0.06);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+// Efecto al presionar una tarjeta.
+.favoritos-container ion-card:active {
+  transform: scale(0.975);
+  box-shadow: 0 3px 9px rgba(76, 55, 29, 0.18);
+}
+
+/* =========================================
+   FOTOGRAFÍAS
+========================================= */
+
+// Contenedor de las fotografías de favoritos.
+.imagen-favorito {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+
+  // La imagen conserva sus proporciones originales.
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+}
+
+// Zoom suave al pasar el cursor.
+.favoritos-container ion-card:hover .imagen-favorito img {
+  transform: scale(1.05);
+}
+
+/* =========================================
+   ETIQUETA DE FAVORITO
+========================================= */
+
+// Insignia que identifica un destino guardado.
+.etiqueta-favorito {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  padding: 6px 10px;
+  color: white;
+  background: var(--color-coral);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 900;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.22);
+}
+
+/* =========================================
+   INFORMACIÓN DE LOS DESTINOS
+========================================= */
+
+// Espaciado del encabezado de las tarjetas.
+.favoritos-container ion-card-header {
+  padding: 12px 11px 5px;
+}
+
+// Nombre del destino.
+.favoritos-container ion-card-title {
+  color: var(--color-texto);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+// Espaciado del contenido.
+.favoritos-container ion-card-content {
+  padding: 5px 11px 13px;
+}
+
+// Ubicación del destino.
+.ubicacion-favorito {
+  margin: 5px 0 9px;
+  color: #78664d;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+// Etiqueta de categoría.
+.categoria-favorito {
+  display: inline-block;
+  margin: 2px 0 6px;
+  padding: 5px 9px;
+  color: var(--color-bosque);
+  background: rgba(49, 92, 67, 0.12);
+  border: 1px solid rgba(49, 92, 67, 0.19);
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+// Descripción breve del destino.
+.descripcion-favorito {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 8px 0 11px;
+  color: #75664f;
+  font-size: 11px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* =========================================
+   BOTÓN PARA QUITAR DE FAVORITOS
+========================================= */
+
+// Colores y dimensiones del botón de eliminar de favoritos.
+.favoritos-container ion-button {
+  --border-color: var(--color-coral);
+  --color: var(--color-coral-oscuro);
+  --border-radius: 13px;
+  --border-width: 1.5px;
+  --padding-start: 5px;
+  --padding-end: 5px;
+  font-size: 10px;
+  font-weight: 850;
+  margin-top: 6px;
+}
+
+/* =========================================
+   ESTADO SIN FAVORITOS
+========================================= */
+
+// Panel que se muestra cuando todavía no hay destinos guardados.
+.sin-favoritos {
+  grid-column: 1 / -1;
+  margin: 10px 0;
+  padding: 38px 22px;
+  text-align: center;
+  background: rgba(255, 245, 229, 0.94);
+  border: 1px dashed rgba(151, 111, 58, 0.48);
+  border-radius: 22px;
+
+  // Corazón ilustrativo.
+  .corazon-vacio {
+    color: var(--color-coral);
+    font-size: 78px;
+    line-height: 1;
+  }
+
+  // Título del estado vacío.
+  h2 {
+    margin: 19px 0 10px;
+    color: var(--color-texto);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 900;
+  }
+
+  // Explicación del estado vacío.
+  p {
+    margin: 0;
+    color: #78664e;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+/* =========================================
+   CARGA Y ERRORES
+========================================= */
+
+// Espaciado del estado de carga.
+.estado-carga {
+  padding: 40px 20px;
+  color: var(--color-texto);
+  text-align: center;
+}
+
+// Mensaje de error.
+.mensaje-error {
+  padding: 20px;
+  text-align: center;
+}
+
+/* =========================================
+   ADAPTACIÓN RESPONSIVA
+========================================= */
+
+// En tablets y pantallas medianas se muestran dos columnas.
+@media (max-width: 900px) {
+  .favoritos-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// En celulares se mantienen dos columnas y se ajustan los tamaños.
+@media (max-width: 480px) {
+  .favoritos-intro {
+    padding: 26px 18px;
+  }
+
+  .favoritos-intro h1 {
+    font-size: 30px;
+  }
+
+  .favoritos-intro p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .favoritos-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .favoritos-container h2 {
+    font-size: 20px;
+  }
+
+  .favoritos-container ion-card-title {
+    font-size: 13px;
+  }
+
+  .favoritos-container ion-card-content {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .favoritos-container ion-button {
+    font-size: 9px;
+  }
+
+  .descripcion-favorito {
+    font-size: 10px;
+  }
+}
+
+// En dispositivos muy angostos se usa una sola columna.
+@media (max-width: 350px) {
+  .favoritos-container {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .favoritos-container ion-card-title {
+    font-size: 12px;
+  }
+
+  .favoritos-container ion-card-content {
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .favoritos-container ion-button {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+// Desactiva transiciones si el usuario prefiere movimiento reducido.
+@media (prefers-reduced-motion: reduce) {
+  .favoritos-container ion-card,
+  .imagen-favorito img {
+    transition: none;
+  }
+}

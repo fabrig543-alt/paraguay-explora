@@ -1,37 +1,190 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
 
-/* Core CSS required for Ionic components to work properly */
+/* =========================================
+   ESTILOS GLOBALES - PARAGUAY EXPLORA
+========================================= */
+
+/* Estilos esenciales de Ionic */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Utilidades de Ionic */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* =========================================
+   PALETA GENERAL
+========================================= */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+:root {
+  color-scheme: light;
+
+  --ion-font-family: 'Arial', sans-serif;
+
+  /* Color principal */
+  --ion-color-primary: #168B62;
+  --ion-color-primary-rgb: 22, 139, 98;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #137a56;
+  --ion-color-primary-tint: #2e9872;
+
+  /* Color secundario */
+  --ion-color-secondary: #347A9B;
+  --ion-color-secondary-rgb: 52, 122, 155;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #2e6b88;
+  --ion-color-secondary-tint: #4888a5;
+
+  /* Color de éxito */
+  --ion-color-success: #168B62;
+  --ion-color-success-rgb: 22, 139, 98;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #137a56;
+  --ion-color-success-tint: #2e9872;
+
+  /* Fondos y superficies */
+  --ion-background-color: #F5F8F5;
+  --ion-background-color-rgb: 245, 248, 245;
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+
+  /* Textos */
+  --ion-text-color: #26352D;
+  --ion-text-color-rgb: 38, 53, 45;
+  --ion-color-medium: #68766E;
+  --ion-color-medium-rgb: 104, 118, 110;
+
+  /* Barra superior */
+  --ion-toolbar-background: #123D32;
+  --ion-toolbar-color: #ffffff;
+
+  /* Barra inferior */
+  --ion-tab-bar-background: #ffffff;
+  --ion-tab-bar-color: #77847D;
+  --ion-tab-bar-color-selected: #168B62;
+
+  /* Bordes */
+  --ion-border-color: #E2EAE4;
+
+  /* Contraste y selección */
+  --ion-color-step-50: #F5F8F5;
+  --ion-color-step-100: #EDF2EE;
+  --ion-color-step-150: #E2EAE4;
+}
+
+/* =========================================
+   ESTRUCTURA GENERAL
+========================================= */
+
+html,
+body,
+ion-app {
+  background: #F5F8F5;
+  color: #26352D;
+}
+
+body {
+  color-scheme: light;
+}
+
+ion-content {
+  --background: #F5F8F5;
+  --color: #26352D;
+}
+
+/* =========================================
+   ENCABEZADOS GENERALES
+========================================= */
+
+ion-header ion-toolbar {
+  --background: #123D32;
+  --color: #ffffff;
+  --border-color: transparent;
+}
+
+ion-header ion-title {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+ion-card {
+  --background: #ffffff;
+  color: #26352D;
+}
+
+/* =========================================
+   BUSCADORES
+========================================= */
+
+ion-searchbar {
+  --color: #26352D;
+  --placeholder-color: #77847D;
+  --icon-color: #168B62;
+  --clear-button-color: #168B62;
+}
+
+/* =========================================
+   BARRA DE NAVEGACIÓN
+========================================= */
+
+ion-tab-bar {
+  --background: #ffffff;
+  --color: #77847D;
+  --color-selected: #168B62;
+  border-top: 1px solid #E2EAE4;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+ion-button {
+  --border-radius: 12px;
+}
+
+/* =========================================
+   MODALES
+========================================= */
+
+ion-modal {
+  --background: #F5F8F5;
+}
+
+/* =========================================
+   EVITAR EL TEMA OSCURO AUTOMÁTICO
+========================================= */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+    --ion-background-color: #F5F8F5;
+    --ion-text-color: #26352D;
+    --ion-item-background: #ffffff;
+    --ion-card-background: #ffffff;
+    --ion-toolbar-background: #123D32;
+    --ion-toolbar-color: #ffffff;
+  }
+
+  body,
+  ion-app {
+    background: #F5F8F5;
+    color: #26352D;
+  }
+
+  ion-content {
+    --background: #F5F8F5;
+    --color: #26352D;
+  }
+}

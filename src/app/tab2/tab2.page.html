@@ -1,15 +1,144 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Tab 2 </ion-title>
+
+<!-- Encabezado de la pestaña Categorías -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Categorías turísticas</ion-title>
   </ion-toolbar>
 </ion-header>
 
+<!-- Contenido principal -->
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <!-- Presentación -->
+  <div class="categorias-intro">
+    <span class="etiqueta-intro">PARAGUAY EXPLORA</span>
+    <h1>Explorá por categorías</h1>
+    <p>
+      Descubrí los lugares más interesantes de Paraguay
+      según el tipo de experiencia que buscás.
+    </p>
+  </div>
+
+  <!-- Indicador de carga -->
+  <div class="estado-carga" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando categorías...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <ion-text color="danger" *ngIf="error">
+    <p class="mensaje-error">{{ error }}</p>
+  </ion-text>
+
+  <!-- Contenido de categorías -->
+  <div *ngIf="!cargando && !error">
+
+    <!-- Resumen -->
+    <div class="resumen-categorias">
+      <div>
+        <span class="numero-resumen">{{ destinos.length }}</span>
+        <span class="texto-resumen">Destinos disponibles</span>
+      </div>
+
+      <div>
+        <span class="numero-resumen">{{ categorias.length }}</span>
+        <span class="texto-resumen">Categorías</span>
+      </div>
+    </div>
+
+    <!-- Categorías disponibles -->
+    <h2 class="titulo-seccion">Categorías disponibles</h2>
+
+    <div class="lista-categorias">
+
+      <!-- Opción para mostrar todos los destinos -->
+      <ion-chip
+        [color]="categoriaSeleccionada === 'Todas' ? 'primary' : 'medium'"
+        [outline]="categoriaSeleccionada !== 'Todas'"
+        (click)="filtrarPorCategoria('Todas')">
+        Todas ({{ destinos.length }})
+      </ion-chip>
+
+      <!-- Opciones de categorías -->
+      <ion-chip
+        *ngFor="let categoria of categorias"
+        [color]="categoriaSeleccionada === categoria ? 'primary' : 'medium'"
+        [outline]="categoriaSeleccionada !== categoria"
+        (click)="filtrarPorCategoria(categoria)">
+        {{ categoria }} ({{ obtenerCantidad(categoria) }})
+      </ion-chip>
+
+    </div>
+
+    <!-- Título de la selección -->
+    <div class="encabezado-resultados">
+      <h2 class="titulo-seccion">
+        {{ categoriaSeleccionada === 'Todas' ? 'Todos los destinos' : categoriaSeleccionada }}
+      </h2>
+
+      <span class="contador-resultados">
+        {{ destinosFiltrados.length }} lugares
+      </span>
+    </div>
+
+    <!-- Tarjetas de destinos -->
+    <div class="destinos-categorias">
+
+      <ion-card
+        class="tarjeta-destino"
+        *ngFor="let destino of destinosFiltrados">
+
+        <!-- Imagen del destino -->
+        <div class="contenedor-imagen">
+          <img
+            [src]="destino.imagen"
+            [alt]="destino.nombre"
+            loading="lazy">
+
+          <span
+            class="etiqueta-categoria"
+            [style.background]="obtenerColor(destino.categoria)">
+            {{ destino.categoria }}
+          </span>
+        </div>
+
+        <!-- Información del destino -->
+        <ion-card-header>
+          <ion-card-title>
+            {{ destino.nombre }}
+          </ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+
+          <p class="descripcion-destino">
+            {{ destino.descripcion }}
+          </p>
+
+          <div class="informacion-ubicacion">
+            <p>
+              <strong>Departamento:</strong>
+              {{ destino.departamento }}
+            </p>
+
+            <p>
+              <strong>Ciudad:</strong>
+              {{ destino.ciudad }}
+            </p>
+          </div>
+
+        </ion-card-content>
+
+      </ion-card>
+
+    </div>
+
+    <!-- Mensaje si no existen resultados -->
+    <div *ngIf="destinosFiltrados.length === 0" class="sin-resultados">
+      <h3>No hay destinos disponibles</h3>
+      <p>No encontramos lugares dentro de esta categoría.</p>
+    </div>
+
+  </div>
+
 </ion-content>

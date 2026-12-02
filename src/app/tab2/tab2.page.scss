@@ -1,0 +1,520 @@
+/* =========================================
+   PARAGUAY EXPLORA
+   CATEGORÍAS - MAPA VIKINGO
+========================================= */
+
+// Paleta de colores de la pestaña.
+:host {
+  --color-dorado: #bd8b27;
+  --color-dorado-claro: #e8c878;
+  --color-bosque: #245b40;
+  --color-pergamino: #e5d0a9;
+  --color-texto: #354437;
+}
+
+/* =========================================
+   FONDO ILUSTRADO DEL MAPA
+========================================= */
+
+// Fondo del mapa con una capa suave para facilitar la lectura.
+ion-content {
+  --background:
+    linear-gradient(
+      rgba(224, 194, 148, 0.30),
+      rgba(224, 194, 148, 0.30)
+    ),
+    url('/assets/images/paraguay-explora-mapa-vikingo.png')
+    center center / cover;
+
+  --padding-bottom: 110px;
+}
+
+// Estilo del título de la barra superior.
+ion-toolbar ion-title {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   PRESENTACIÓN PRINCIPAL
+========================================= */
+
+// Panel principal de bienvenida a las categorías.
+.categorias-intro {
+  position: relative;
+  overflow: hidden;
+  margin: 18px 13px 18px;
+  padding: 30px 20px;
+  border-radius: 25px;
+
+  background: linear-gradient(135deg, #b98524, #8f641b);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 9px 23px rgba(119, 83, 22, 0.24);
+
+  // Decoración brillante del panel.
+  &::after {
+    content: '✧';
+    position: absolute;
+    right: 15px;
+    bottom: -40px;
+    font-size: 145px;
+    color: rgba(255, 255, 255, 0.12);
+    transform: rotate(-15deg);
+    pointer-events: none;
+  }
+}
+
+// Texto pequeño que identifica la sección.
+.etiqueta-intro {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  color: #ffedb9;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2.2px;
+  margin-bottom: 10px;
+}
+
+// Título principal de la presentación.
+.categorias-intro h1 {
+  position: relative;
+  z-index: 1;
+  color: #fffaf0;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+// Descripción más grande y legible.
+.categorias-intro p {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 250, 240, 0.98);
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.75;
+  margin: 0;
+  max-width: 580px;
+}
+
+/* =========================================
+   RESUMEN DE CATEGORÍAS
+========================================= */
+
+// Cuadrícula con los indicadores/resúmenes.
+.resumen-categorias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 5px 15px 18px;
+}
+
+// Tarjetas individuales del resumen.
+.resumen-categorias > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff5e3;
+  border: 1px solid rgba(189, 139, 39, 0.28);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 5px 15px rgba(83, 65, 35, 0.12);
+
+  // Pequeño detalle decorativo.
+  &::after {
+    content: '✧';
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    color: rgba(189, 139, 39, 0.35);
+    font-size: 23px;
+  }
+}
+
+// Número destacado del resumen.
+.numero-resumen {
+  color: #a87519;
+  font-size: 30px;
+  font-weight: 900;
+}
+
+// Descripción del número.
+.texto-resumen {
+  color: #68604e;
+  font-size: 12px;
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+/* =========================================
+   TÍTULOS DE SECCIÓN
+========================================= */
+
+// Títulos sobre una base clara para que no se pierdan en el mapa.
+.titulo-seccion {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  max-width: calc(100% - 34px);
+  color: #263b2d;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 900;
+  margin: 19px 17px 14px;
+  padding: 10px 14px 15px;
+  border-radius: 12px;
+  background: rgba(255, 248, 233, 0.96);
+  box-shadow: 0 3px 10px rgba(65, 49, 27, 0.12);
+}
+
+// Línea decorativa bajo el título.
+.titulo-seccion::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  bottom: 6px;
+  width: 55px;
+  height: 4px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #bd8b27, #e8c878);
+}
+
+// Alineación del título y el contador de resultados.
+.encabezado-resultados {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 17px;
+}
+
+// Ajuste del margen del título dentro del encabezado.
+.encabezado-resultados .titulo-seccion {
+  margin-bottom: 14px;
+}
+
+// Contador visible de destinos encontrados.
+.contador-resultados {
+  color: #70490d;
+  background: rgba(255, 245, 227, 0.96);
+  border: 1px solid rgba(189, 139, 39, 0.32);
+  border-radius: 20px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* =========================================
+   FILTROS DE CATEGORÍAS
+========================================= */
+
+// Distribución flexible de los filtros.
+.lista-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 13px;
+  margin: 0 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 248, 233, 0.90);
+  border: 1px solid rgba(189, 139, 39, 0.32);
+  box-shadow: 0 4px 12px rgba(83, 65, 35, 0.10);
+}
+
+// Apariencia de cada filtro.
+.lista-categorias ion-chip {
+  margin: 2px;
+  min-height: 38px;
+  --background: #fff5e3;
+  --color: #59451f;
+  --border-color: rgba(189, 139, 39, 0.55);
+  border: 1px solid rgba(189, 139, 39, 0.50);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 2px 6px rgba(83, 65, 35, 0.09);
+  transition: transform 0.2s ease;
+}
+
+// Efecto al presionar un filtro.
+.lista-categorias ion-chip:active {
+  transform: scale(0.95);
+}
+
+/* =========================================
+   CUADRÍCULA DE DESTINOS
+========================================= */
+
+// Cuatro columnas en pantallas grandes.
+.destinos-categorias {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  padding: 0 12px 25px;
+}
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+// Estilo general de cada destino.
+.tarjeta-destino {
+  margin: 0;
+  min-width: 0;
+  border-radius: 19px;
+  overflow: hidden;
+  background: #fff8e9;
+  border: 1px solid rgba(155, 125, 75, 0.25);
+  box-shadow:
+    0 6px 16px rgba(78, 63, 36, 0.13),
+    0 2px 5px rgba(78, 63, 36, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+// Efecto visual al presionar una tarjeta.
+.tarjeta-destino:active {
+  transform: scale(0.975);
+  box-shadow: 0 3px 9px rgba(78, 63, 36, 0.17);
+}
+
+/* =========================================
+   IMÁGENES
+========================================= */
+
+// Contenedor que mantiene la proporción de las fotografías.
+.contenedor-imagen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: #e7dfcc;
+}
+
+// La fotografía ocupa todo el contenedor sin deformarse.
+.contenedor-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+// Pequeño zoom al pasar el cursor.
+.tarjeta-destino:hover .contenedor-imagen img {
+  transform: scale(1.06);
+}
+
+// Etiqueta que indica la categoría del destino.
+.etiqueta-categoria {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.20);
+}
+
+/* =========================================
+   INFORMACIÓN DE LAS TARJETAS
+========================================= */
+
+// Espaciado del encabezado de cada tarjeta.
+.tarjeta-destino ion-card-header {
+  padding: 12px 11px 5px;
+}
+
+// Nombre del destino.
+.tarjeta-destino ion-card-title {
+  color: #354437;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+// Espaciado del contenido.
+.tarjeta-destino ion-card-content {
+  padding: 5px 11px 13px;
+}
+
+// Descripción limitada para mantener tarjetas parejas.
+.descripcion-destino {
+  color: #656052;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 4px 0 11px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Separador y datos de ubicación.
+.informacion-ubicacion {
+  border-top: 1px solid rgba(189, 139, 39, 0.25);
+  padding-top: 9px;
+}
+
+// Texto de ubicación.
+.informacion-ubicacion p {
+  color: #686254;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 3px 0;
+}
+
+// Resalta las etiquetas de ubicación.
+.informacion-ubicacion strong {
+  color: #39483a;
+}
+
+/* =========================================
+   MENSAJE SIN RESULTADOS
+========================================= */
+
+// Panel mostrado cuando no hay destinos para el filtro.
+.sin-resultados {
+  text-align: center;
+  padding: 35px 20px;
+  margin: 10px 14px;
+  background: #fff5e3;
+  border: 1px solid rgba(189, 139, 39, 0.28);
+  border-radius: 18px;
+
+  h3 {
+    color: #354437;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: 900;
+  }
+
+  p {
+    color: #77705f;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* =========================================
+   CARGA Y ERRORES
+========================================= */
+
+// Alineación del indicador de carga.
+.estado-carga {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px;
+  color: #a87519;
+}
+
+// Tamaño y color del spinner.
+.estado-carga ion-spinner {
+  color: #bd8b27;
+  width: 38px;
+  height: 38px;
+}
+
+// Texto que acompaña al spinner.
+.estado-carga p {
+  color: #68604e;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+// Mensaje de error.
+.mensaje-error {
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* =========================================
+   ADAPTACIÓN RESPONSIVA
+========================================= */
+
+// En pantallas medianas se utilizan dos columnas.
+@media (max-width: 900px) {
+  .destinos-categorias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// En celulares se mantienen dos columnas y se compactan los espacios.
+@media (max-width: 480px) {
+  .categorias-intro {
+    padding: 26px 17px;
+  }
+
+  .categorias-intro h1 {
+    font-size: 29px;
+  }
+
+  .categorias-intro p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .destinos-categorias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 10px 22px;
+  }
+
+  .tarjeta-destino ion-card-title {
+    font-size: 13px;
+  }
+
+  .tarjeta-destino ion-card-content {
+    padding: 5px 9px 11px;
+  }
+
+  .descripcion-destino {
+    font-size: 10px;
+  }
+
+  .informacion-ubicacion p {
+    font-size: 9px;
+  }
+
+  .lista-categorias ion-chip {
+    font-size: 11px;
+    min-height: 35px;
+  }
+
+  .titulo-seccion {
+    font-size: 20px;
+  }
+}
+
+// En pantallas muy angostas se usa una columna para evitar compresión.
+@media (max-width: 350px) {
+  .destinos-categorias {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+// Respeta la preferencia del sistema de reducir animaciones.
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-destino,
+  .contenedor-imagen img,
+  .lista-categorias ion-chip {
+    transition: none;
+  }
+}

@@ -1,1 +1,111 @@
 
+/* Barra inferior flotante */
+ion-tab-bar.barra-navegacion {
+  --background: #fff5e5;
+  --color: #827765;
+
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  width: calc(100% - 32px);
+  height: 82px;
+
+  padding: 7px 12px;
+  border: 1px solid rgba(120, 83, 42, 0.22);
+  border-radius: 26px;
+
+  box-shadow: 0 9px 28px rgba(65, 45, 23, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: visible;
+}
+
+/* Estilo general de los botones */
+ion-tab-button {
+  --background: transparent;
+  --color: #827765;
+  --color-selected: #ffffff;
+
+  min-width: 0;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+
+  transition: transform 0.25s ease;
+}
+
+/* Iconos normales */
+ion-tab-button ion-icon {
+  font-size: 25px;
+  margin-bottom: 4px;
+  padding: 5px;
+  border-radius: 50%;
+  transition: all 0.25s ease;
+}
+
+ion-tab-button ion-label {
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* Destinos: verde */
+ion-tab-button[tab="tab1"] {
+  --tab-color: #168b62;
+  --tab-background: #168b62;
+}
+
+/* Categorías: dorado */
+ion-tab-button[tab="tab2"] {
+  --tab-color: #c18b19;
+  --tab-background: #c18b19;
+}
+
+/* Favoritos: coral */
+ion-tab-button[tab="tab3"] {
+  --tab-color: #d94a55;
+  --tab-background: #d94a55;
+}
+
+/* Pestaña activa: flotante y rellena */
+ion-tab-button.tab-selected {
+  transform: translateY(-7px);
+  color: white;
+}
+
+ion-tab-button.tab-selected::part(native) {
+  background: var(--tab-background);
+  border-radius: 19px;
+  box-shadow: 0 6px 16px rgba(60, 40, 20, 0.22);
+}
+
+ion-tab-button.tab-selected ion-icon {
+  color: white;
+  font-size: 29px;
+  padding: 7px;
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(1.08);
+}
+
+ion-tab-button.tab-selected ion-label {
+  color: white;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 360px) {
+  ion-tab-bar.barra-navegacion {
+    left: 10px;
+    right: 10px;
+    width: calc(100% - 20px);
+    height: 74px;
+  }
+
+  ion-tab-button ion-icon {
+    font-size: 22px;
+  }
+
+  ion-tab-button ion-label {
+    font-size: 10px;
+  }
+}

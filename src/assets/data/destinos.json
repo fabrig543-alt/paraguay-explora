@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "nombre": "Saltos del Monday",
+    "departamento": "Alto Paraná",
+    "ciudad": "Presidente Franco",
+    "categoria": "Naturaleza",
+    "descripcion": "Los Saltos del Monday son impresionantes cascadas rodeadas de vegetación, con una caída de agua de gran altura y un entorno natural único. Constituyen uno de los principales atractivos turísticos de Alto Paraná y ofrecen miradores para disfrutar del paisaje.",
+    "imagen": "/assets/images/saltos-del-monday-Alto-Parana1.jpg",
+    "galeria": [
+      "/assets/images/saltos-del-monday-Alto-Parana1.jpg",
+      "/assets/images/saltos-del-monday-Alto-Parana2.jpg",
+      "/assets/images/saltos-del-monday-Alto-Parana3.jpg",
+      "/assets/images/saltos-del-monday-Alto-Parana4.jpg"
+    ]
+  },
+  {
+    "id": 2,
+    "nombre": "Misiones Jesuíticas de Trinidad",
+    "departamento": "Itapúa",
+    "ciudad": "Trinidad",
+    "categoria": "Historia",
+    "descripcion": "La Misión Jesuítica de Santísima Trinidad del Paraná conserva importantes ruinas de las antiguas reducciones jesuíticas. Sus construcciones, plazas y esculturas permiten conocer parte de la historia colonial de Paraguay. Es Patrimonio Mundial de la UNESCO.",
+    "imagen": "/assets/images/ruinas-jesuiticas-misiones-trinidad1.jpg",
+    "galeria": [
+      "/assets/images/ruinas-jesuiticas-misiones-trinidad1.jpg",
+      "/assets/images/ruinas-jesuiticas-misiones-trinidad2.jpg",
+      "/assets/images/ruinas-jesuiticas-misiones-trinidad3.jpg",
+      "/assets/images/ruinas-jesuiticas-misiones-trinidad4.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "nombre": "Lago Ypacaraí",
+    "departamento": "Central",
+    "ciudad": "San Bernardino",
+    "categoria": "Naturaleza",
+    "descripcion": "El Lago Ypacaraí es uno de los paisajes naturales más conocidos de Paraguay. Está rodeado de ciudades turísticas, espacios recreativos y hermosos paisajes. Es un lugar tradicional para disfrutar de paseos, actividades al aire libre y atardeceres.",
+    "imagen": "/assets/images/lago-ypacarai1.avif",
+    "galeria": [
+      "/assets/images/lago-ypacarai1.avif",
+      "/assets/images/lago-ypacarai2.jpg",
+      "/assets/images/lago-ypacarai3.jpg",
+      "/assets/images/lago-ypacarai4.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "nombre": "Cerro Corá",
+    "departamento": "Amambay",
+    "ciudad": "Pedro Juan Caballero",
+    "categoria": "Aventura",
+    "descripcion": "El Parque Nacional Cerro Corá combina paisajes naturales, cerros, senderos y una gran importancia histórica. En este lugar se desarrolló el último enfrentamiento de la Guerra de la Triple Alianza, por lo que representa un sitio destacado de la memoria paraguaya.",
+    "imagen": "/assets/images/Cerro-Cora-Amambay1.jpg",
+    "galeria": [
+      "/assets/images/Cerro-Cora-Amambay1.jpg",
+      "/assets/images/Cerro-Cora-Amambay2.jpg",
+      "/assets/images/Cerro-Cora-Amambay3.jpg",
+      "/assets/images/Cerro-Cora-Amambay4.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "nombre": "Salto Cristal",
+    "departamento": "Paraguarí",
+    "ciudad": "La Colmena",
+    "categoria": "Naturaleza",
+    "descripcion": "El Salto Cristal es una cascada natural rodeada de vegetación y formaciones rocosas. Sus aguas y su entorno ofrecen un paisaje atractivo para quienes buscan disfrutar de la naturaleza y realizar actividades al aire libre.",
+    "imagen": "/assets/images/salto-cristal-paraguari1.jpg",
+    "galeria": [
+      "/assets/images/salto-cristal-paraguari1.jpg",
+      "/assets/images/salto-cristal-paraguari2.jpg",
+      "/assets/images/salto-cristal-paraguari3.jpg",
+      "/assets/images/salto-cristal-paraguari4.jpg"
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Costanera de Encarnación",
+    "departamento": "Itapúa",
+    "ciudad": "Encarnación",
+    "categoria": "Ciudades",
+    "descripcion": "La Costanera de Encarnación es uno de los espacios turísticos más visitados de la ciudad. Se destaca por sus playas, paseos junto al río Paraná, espacios recreativos y hermosos atardeceres. Es un lugar ideal para disfrutar en familia y realizar actividades al aire libre.",
+    "imagen": "/assets/images/costanera-encarnacion-itapua1.webp",
+    "galeria": [
+      "/assets/images/costanera-encarnacion-itapua1.webp",
+      "/assets/images/costanera-encarnacion-itapua2.jpg",
+      "/assets/images/costanera-encarnacion-itapua3.jpg",
+      "/assets/images/costanera-encarnacion-itapua4.jpg"
+    ]
+  },
+  {
+    "id": 7,
+    "nombre": "Cerro Koi",
+    "departamento": "Central",
+    "ciudad": "Areguá",
+    "categoria": "Naturaleza",
+    "descripcion": "El Cerro Koi es un monumento natural reconocido por sus singulares formaciones de arenisca con estructuras columnares hexagonales. Su paisaje geológico lo convierte en un atractivo único para conocer y fotografiar.",
+    "imagen": "/assets/images/Cerro-Kõi-aregua1.jpg",
+    "galeria": [
+      "/assets/images/Cerro-Kõi-aregua1.jpg",
+      "/assets/images/Cerro-Kõi-aregua2.jpg",
+      "/assets/images/Cerro-Kõi-aregua3.jpg",
+      "/assets/images/Cerro-Kõi-aregua4.jpg"
+    ]
+  },
+  {
+    "id": 8,
+    "nombre": "Itaipú Binacional",
+    "departamento": "Alto Paraná",
+    "ciudad": "Hernandarias",
+    "categoria": "Cultura",
+    "descripcion": "Itaipú Binacional es una de las mayores centrales hidroeléctricas del mundo, compartida por Paraguay y Brasil. Sus instalaciones representan un importante desarrollo tecnológico y energético, y ofrecen espacios turísticos para conocer su funcionamiento.",
+    "imagen": "/assets/images/itaipu-binacional-hernandarias1.jpg",
+    "galeria": [
+      "/assets/images/itaipu-binacional-hernandarias1.jpg",
+      "/assets/images/itaipu-binacional-hernandarias2.jpg",
+      "/assets/images/itaipu-binacional-hernandarias3.jpg",
+      "/assets/images/itaipu-binacional-hernandarias4.jpg"
+    ]
+  },
+  {
+    "id": 9,
+    "nombre": "Laguna Blanca",
+    "departamento": "San Pedro",
+    "ciudad": "Santa Rosa del Aguaray",
+    "categoria": "Naturaleza",
+    "descripcion": "Laguna Blanca es un atractivo natural conocido por sus aguas cristalinas, su playa de arena clara y su entorno de vegetación. Es un destino ideal para disfrutar del paisaje, descansar y realizar actividades recreativas.",
+    "imagen": "/assets/images/laguna-blanca1.jpg",
+    "galeria": [
+      "/assets/images/laguna-blanca1.jpg",
+      "/assets/images/laguna-blanca2.jpg",
+      "/assets/images/laguna-blanca3.jpg",
+      "/assets/images/laguna-blanca4.jpg"
+    ]
+  },
+  {
+    "id": 10,
+    "nombre": "Dunas de San Cosme y Damián",
+    "departamento": "Itapúa",
+    "ciudad": "San Cosme y Damián",
+    "categoria": "Naturaleza",
+    "descripcion": "Las Dunas de San Cosme y Damián son un atractivo natural formado por bancos de arena en el río Paraná. Sus paisajes cambian con las condiciones del río y pueden visitarse mediante excursiones en embarcaciones autorizadas.",
+    "imagen": "/assets/images/dunas-san-cosme-y-damian1.jpg",
+    "galeria": [
+      "/assets/images/dunas-san-cosme-y-damian1.jpg",
+      "/assets/images/dunas-san-cosme-y-damian2.jpg",
+      "/assets/images/dunas-san-cosme-y-damian3.jpg",
+      "/assets/images/dunas-san-cosme-y-damian4.jpg"
+    ]
+  },
+  {
+    "id": 11,
+    "nombre": "Parque Nacional Ybycuí",
+    "departamento": "Paraguarí",
+    "ciudad": "Ybycuí",
+    "categoria": "Naturaleza",
+    "descripcion": "El Parque Nacional Ybycuí conserva bosques, arroyos, cascadas y una gran diversidad de flora y fauna. Sus senderos y saltos de agua lo convierten en un destino ideal para disfrutar del ecoturismo y conocer la biodiversidad paraguaya.",
+    "imagen": "/assets/images/Parque-Nacional-Ybycuí-Paraguarí1.jpg",
+    "galeria": [
+      "/assets/images/Parque-Nacional-Ybycuí-Paraguarí1.jpg",
+      "/assets/images/Parque-Nacional-Ybycuí-Paraguarí2.jpg",
+      "/assets/images/Parque-Nacional-Ybycuí-Paraguarí3.jpg",
+      "/assets/images/Parque-Nacional-Ybycuí-Paraguarí4.jpg"
+    ]
+  },
+  {
+    "id": 12,
+    "nombre": "Cerro Tres Kandú",
+    "departamento": "Guairá",
+    "ciudad": "General Eugenio A. Garay",
+    "categoria": "Aventura",
+    "descripcion": "El Cerro Tres Kandú es el punto más alto de Paraguay, con aproximadamente 842 metros sobre el nivel del mar. Forma parte de la cordillera del Ybytyruzú y ofrece paisajes de montañas, bosques y valles. Es un destino destacado para practicar senderismo y disfrutar de la aventura.",
+    "imagen": "/assets/images/cerro-3-kandù1.jpg",
+    "galeria": [
+      "/assets/images/cerro-3-kandù1.jpg",
+      "/assets/images/cerro-3-kandù2.jpg",
+      "/assets/images/cerro-3-kandù3.jpg",
+      "/assets/images/cerro-3-kandù4.jpg"
+    ]
+  },
+  {
+    "id": 13,
+    "nombre": "Parque Nacional Ñacunday",
+    "departamento": "Alto Paraná",
+    "ciudad": "Ñacunday",
+    "categoria": "Naturaleza",
+    "descripcion": "El Parque Nacional Ñacunday es un área protegida que conserva bosques, cursos de agua y una importante biodiversidad. Su principal atractivo es el Salto Ñacunday, una impresionante cascada rodeada de vegetación. Es un lugar ideal para disfrutar de paisajes naturales y realizar fotografías.",
+    "imagen": "/assets/images/Parque-Nacional-Ñacunday-Alto-Paraná1.jpg",
+    "galeria": [
+      "/assets/images/Parque-Nacional-Ñacunday-Alto-Paraná1.jpg",
+      "/assets/images/Parque-Nacional-Ñacunday-Alto-Paraná2.jpg",
+      "/assets/images/Parque-Nacional-Ñacunday-Alto-Paraná3.jpg",
+      "/assets/images/Parque-Nacional-Ñacunday-Alto-Paraná4.jpg"
+    ]
+  },
+  {
+    "id": 14,
+    "nombre": "Cavernas de Vallemí",
+    "departamento": "Concepción",
+    "ciudad": "San Lázaro",
+    "categoria": "Aventura",
+    "descripcion": "Las Cavernas de Vallemí son formaciones subterráneas de roca caliza que sorprenden por sus estalactitas, estalagmitas y pasadizos naturales. Son un atractivo ideal para quienes disfrutan de la exploración y la aventura, preferentemente con guías especializados.",
+    "imagen": "/assets/images/Cavernas-de-vallemì1.jpg",
+    "galeria": [
+      "/assets/images/Cavernas-de-vallemì1.jpg",
+      "/assets/images/Cavernas-de-vallemì2.jpg",
+      "/assets/images/Cavernas-de-vallemì3.jpg",
+      "/assets/images/Cavernas-de-vallemì4.jpg"
+    ]
+  },
+  {
+    "id": 15,
+    "nombre": "Salto Suizo",
+    "departamento": "Guairá",
+    "ciudad": "Independencia",
+    "categoria": "Naturaleza",
+    "descripcion": "El Salto Suizo es uno de los atractivos naturales de la zona de Independencia. Está rodeado de vegetación y paisajes serranos, y ofrece un entorno ideal para disfrutar de cascadas, senderismo y actividades de aventura.",
+    "imagen": "/assets/images/salto-suizo1.jpg",
+    "galeria": [
+      "/assets/images/salto-suizo1.jpg",
+      "/assets/images/salto-suizo2.jpg",
+      "/assets/images/salto-suizo3.jpg",
+      "/assets/images/salto-suizo4.jpg"
+    ]
+  },
+  {
+    "id": 16,
+    "nombre": "Hito de las Tres Fronteras",
+    "departamento": "Alto Paraná",
+    "ciudad": "Presidente Franco",
+    "categoria": "Ciudades",
+    "descripcion": "El Hito de las Tres Fronteras es un atractivo turístico ubicado en la zona de Presidente Franco, donde confluyen los ríos Paraná e Iguazú y se encuentran las fronteras de Paraguay, Brasil y Argentina. Es un lugar destacado para contemplar el paisaje y conocer la geografía de la región.",
+    "imagen": "/assets/images/Hito-de-las-Tres-Fronteras-CDE1.jpg",
+    "galeria": [
+      "/assets/images/Hito-de-las-Tres-Fronteras-CDE1.jpg",
+      "/assets/images/Hito-de-las-Tres-Fronteras-CDE2.jpg",
+      "/assets/images/Hito-de-las-Tres-Fronteras-CDE3.jpg",
+      "/assets/images/Hito-de-las-Tres-Fronteras-CDE4.jpg"
+    ]
+  },
+  {
+    "id": 17,
+    "nombre": "Cerro Akatĩ",
+    "departamento": "Guairá",
+    "ciudad": "Independencia",
+    "categoria": "Aventura",
+    "descripcion": "El Cerro Akatĩ forma parte de la cordillera del Ybytyruzú y se destaca por sus miradores naturales, desde donde se pueden apreciar montañas, valles y extensas áreas de vegetación. Es un destino ideal para el senderismo, la aventura y la fotografía.",
+    "imagen": "/assets/images/Cerro-Akatĩ-Guairá1.jpg",
+    "galeria": [
+      "/assets/images/Cerro-Akatĩ-Guairá1.jpg",
+      "/assets/images/Cerro-Akatĩ-Guairá2.jpg",
+      "/assets/images/Cerro-Akatĩ-Guairá3.jpg",
+      "/assets/images/Cerro-Akatĩ-Guairá4.jpg"
+    ]
+  },
+  {
+    "id": 18,
+    "nombre": "Panteón Nacional de los Héroes",
+    "departamento": "Asunción",
+    "ciudad": "Asunción",
+    "categoria": "Historia",
+    "descripcion": "El Panteón Nacional de los Héroes es uno de los monumentos históricos más importantes de Paraguay. Ubicado en el centro de Asunción, rinde homenaje a los próceres y héroes nacionales. Su arquitectura y valor histórico lo convierten en un lugar emblemático de la memoria paraguaya.",
+    "imagen": "/assets/images/Panteon-Nacional-De-Los-Heroes1.jpg",
+    "galeria": [
+      "/assets/images/Panteon-Nacional-De-Los-Heroes1.jpg",
+      "/assets/images/Panteon-Nacional-De-Los-Heroes2.jpg",
+      "/assets/images/Panteon-Nacional-De-Los-Heroes3.jpg",
+      "/assets/images/Panteon-Nacional-De-Los-Heroes4.jpg"
+    ]
+  },
+  {
+    "id": 19,
+    "nombre": "Reserva Natural del Bosque Mbaracayú",
+    "departamento": "Canindeyú",
+    "ciudad": "Villa Ygatimí",
+    "categoria": "Naturaleza",
+    "descripcion": "La Reserva Natural del Bosque Mbaracayú conserva una importante extensión de bosque atlántico, arroyos y una extraordinaria diversidad de plantas y animales. Es un destino destacado para el ecoturismo, la observación de naturaleza y la educación ambiental. Las visitas deben coordinarse con la administración de la reserva.",
+    "imagen": "/assets/images/Reserva-Natural-del-Bosque-Mbaracayú-Canindeyú1.jpg",
+    "galeria": [
+      "/assets/images/Reserva-Natural-del-Bosque-Mbaracayú-Canindeyú1.jpg",
+      "/assets/images/Reserva-Natural-del-Bosque-Mbaracayú-Canindeyú2.jpg",
+      "/assets/images/Reserva-Natural-del-Bosque-Mbaracayú-Canindeyú3.jpg",
+      "/assets/images/Reserva-Natural-del-Bosque-Mbaracayú-Canindeyú4.jpg"
+    ]
+  },
+  {
+    "id": 20,
+    "nombre": "Basílica de Nuestra Señora de los Milagros de Caacupé",
+    "departamento": "Cordillera",
+    "ciudad": "Caacupé",
+    "categoria": "Historia",
+    "descripcion": "La Basílica de Nuestra Señora de los Milagros de Caacupé es uno de los principales santuarios religiosos de Paraguay. Allí se encuentra la imagen de la Virgen de Caacupé, patrona del país, y cada 8 de diciembre recibe a miles de peregrinos. Es un lugar emblemático por su importancia religiosa, histórica y cultural.",
+    "imagen": "/assets/images/Basílica-de-Caacupé-Cordillera1.jpg",
+    "galeria": [
+      "/assets/images/Basílica-de-Caacupé-Cordillera1.jpg",
+      "/assets/images/Basílica-de-Caacupé-Cordillera2.jpg",
+      "/assets/images/Basílica-de-Caacupé-Cordillera3.jpg",
+      "/assets/images/Basílica-de-Caacupé-Cordillera4.jpg"
+    ]
+  }
+]

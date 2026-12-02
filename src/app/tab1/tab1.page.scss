@@ -1,0 +1,689 @@
+/* =========================================
+   PARAGUAY EXPLORA
+   DESTINOS - ESTILO MAPA VIKINGO
+========================================= */
+
+// Paleta principal
+:host {
+  --color-bosque: #176b4b;
+  --color-verde: #168b62;
+  --color-dorado: #c18b2b;
+  --color-pergamino: #e5d0a9;
+  --color-texto: #344437;
+}
+
+// =========================================
+// FONDO ILUSTRADO
+// =========================================
+
+ion-content {
+  --background:
+    linear-gradient(
+      rgba(224, 194, 148, 0.30),
+      rgba(224, 194, 148, 0.30)
+    ),
+    url('/assets/images/paraguay-explora-mapa-vikingo.png')
+    center center / cover;
+
+  --padding-bottom: 110px;
+}
+
+// Encabezado superior
+ion-toolbar ion-title {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+// =========================================
+// PRESENTACIÓN PRINCIPAL
+// =========================================
+
+.inicio-container {
+  position: relative;
+  margin: 18px 13px 12px;
+  padding: 31px 18px 28px;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 25px;
+
+  background: linear-gradient(135deg, #176b4b, #104b37);
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  box-shadow: 0 9px 23px rgba(43, 75, 48, 0.25);
+
+  // Decoración de exploración
+  &::after {
+    content: '✦';
+    position: absolute;
+    right: 15px;
+    bottom: -38px;
+    font-size: 145px;
+    color: rgba(255, 255, 255, 0.10);
+    transform: rotate(-15deg);
+    pointer-events: none;
+  }
+
+  .subtitulo-inicio {
+    position: relative;
+    z-index: 1;
+    color: #f0d18b;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+  }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    color: #fffaf0;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 900;
+    font-style: italic;
+    margin: 12px 0;
+    letter-spacing: -1px;
+    line-height: 1.15;
+  }
+
+  p {
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 250, 240, 0.92);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+// =========================================
+// BUSCADOR
+// =========================================
+
+ion-searchbar {
+  padding: 10px 15px;
+
+  --background: #fff8e9;
+  --color: #344437;
+  --placeholder-color: #8b806c;
+  --icon-color: #a47c34;
+  --border-radius: 18px;
+  --box-shadow: 0 5px 15px rgba(86, 68, 35, 0.13);
+
+  transition: transform 0.2s ease;
+}
+
+ion-searchbar:focus-within {
+  transform: scale(1.01);
+}
+
+// =========================================
+// CATÁLOGO DE DESTINOS
+// =========================================
+
+.destinos-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 13px 13px 28px;
+
+  h2 {
+    grid-column: 1 / -1;
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    color: #263b2d;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 900;
+    margin: 9px 0 5px;
+    padding: 10px 14px 15px;
+    border-radius: 12px;
+    background: rgba(255, 248, 233, 0.96);
+    box-shadow: 0 3px 10px rgba(65, 49, 27, 0.12);
+    position: relative;
+  }
+
+  h2::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    left: 14px;
+    width: 65px;
+    height: 4px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #176b4b, #d3a74c);
+  }
+}
+
+// =========================================
+// TARJETAS TURÍSTICAS
+// =========================================
+
+ion-card {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  border-radius: 19px;
+  overflow: hidden;
+
+  background: #fff8e9;
+
+  border: 1px solid rgba(155, 125, 75, 0.25);
+
+  box-shadow:
+    0 6px 16px rgba(78, 63, 36, 0.13),
+    0 2px 5px rgba(78, 63, 36, 0.07);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+ion-card:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 9px rgba(78, 63, 36, 0.17);
+}
+
+// Fotografías principales
+.imagen-card-container {
+  position: relative;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+}
+
+ion-card:hover .imagen-card-container img {
+  transform: scale(1.06);
+}
+
+// Etiqueta de categoría
+.etiqueta-imagen {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+
+  padding: 6px 10px;
+  border-radius: 20px;
+
+  color: #ffffff;
+  background: var(--destino-color);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.20);
+}
+
+// Nombre del destino
+ion-card-header {
+  padding: 12px 11px 4px;
+}
+
+ion-card-title {
+  color: #344437;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+// Contenido
+ion-card-content {
+  padding: 5px 11px 13px;
+}
+
+.ubicacion-card {
+  color: #777b6e;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 5px 0 10px;
+}
+
+.ver-detalle {
+  color: var(--destino-color) !important;
+  font-weight: 800;
+  font-size: 12px;
+  margin: 8px 0 0 !important;
+
+  span {
+    font-size: 17px;
+    margin-left: 3px;
+  }
+}
+
+// Botón de favoritos
+ion-card-content ion-button {
+  margin-top: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  --border-radius: 12px;
+  --border-width: 1.5px;
+  --padding-start: 5px;
+  --padding-end: 5px;
+}
+
+// =========================================
+// VENTANA DE DETALLES
+// =========================================
+
+.detalle-content {
+  --background:
+    linear-gradient(
+      rgba(224, 194, 148, 0.30),
+      rgba(224, 194, 148, 0.30)
+    ),
+    url('/assets/images/paraguay-explora-mapa-vikingo.png')
+    center center / cover;
+}
+
+.detalle-portada {
+  padding: 27px 20px 24px;
+  background:
+    linear-gradient(135deg, var(--destino-color), #254c3b);
+  color: #ffffff;
+
+  .detalle-etiqueta {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #f5d88e;
+  }
+
+  h1 {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.2;
+    margin: 10px 0 8px;
+    color: #ffffff;
+  }
+
+  p {
+    font-size: 13px;
+    margin: 0;
+    color: #ffffff;
+    opacity: 0.95;
+  }
+}
+
+// =========================================
+// GALERÍA
+// =========================================
+
+.galeria-container {
+  padding: 18px 15px 8px;
+  background: #e9d5b1;
+}
+
+.galeria-marco {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e8dfca;
+
+  border: 3px solid #fff8e9;
+
+  box-shadow: 0 7px 20px rgba(66, 54, 34, 0.20);
+}
+
+.imagen-galeria {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  animation: aparecer-imagen 0.3s ease;
+}
+
+// Flechas
+ion-button.flecha-galeria {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+
+  --background: rgba(23, 66, 47, 0.88);
+  --background-activated: #17422f;
+  --color: #ffffff;
+  --border-radius: 50%;
+  --padding-start: 0;
+  --padding-end: 0;
+
+  width: 39px;
+  height: 39px;
+  font-size: 27px;
+  z-index: 2;
+}
+
+.flecha-anterior {
+  left: 9px;
+}
+
+.flecha-siguiente {
+  right: 9px;
+}
+
+// Contador
+.contador-galeria {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+
+  padding: 6px 11px;
+  border-radius: 20px;
+
+  background: rgba(23, 66, 47, 0.88);
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+// Indicadores
+.indicadores-galeria {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding-top: 15px;
+
+  button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 20px;
+    background: #c6b99d;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+
+  button.activo {
+    width: 25px;
+    background: var(--destino-color);
+  }
+}
+
+.texto-galeria {
+  text-align: center;
+  color: #77715f;
+  font-size: 11px;
+  margin: 9px 0 5px;
+}
+
+// =========================================
+// INFORMACIÓN DEL DESTINO
+// =========================================
+
+.detalle-informacion {
+  padding: 17px 20px 30px;
+  background: #fff8e9;
+  margin-top: 12px;
+  border-radius: 23px 23px 0 0;
+
+  h2 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 900;
+    margin: 14px 0 10px;
+    color: var(--destino-color);
+  }
+}
+
+.descripcion-detalle {
+  color: #41483e;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.detalle-categoria ion-badge {
+  --background: var(--destino-color);
+  --color: #ffffff;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+// =========================================
+// UBICACIÓN
+// =========================================
+
+.datos-ubicacion {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dato-ubicacion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 10px;
+  border-radius: 14px;
+
+  background: color-mix(in srgb, var(--destino-color) 10%, #fff8e9);
+  border: 1px solid color-mix(in srgb, var(--destino-color) 18%, white);
+
+  min-width: 0;
+
+  strong {
+    display: block;
+    font-size: 12px;
+    color: #303d32;
+    overflow-wrap: anywhere;
+  }
+}
+
+.dato-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 33px;
+  height: 33px;
+  border-radius: 11px;
+
+  background: var(--destino-color);
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.dato-titulo {
+  display: block;
+  font-size: 10px;
+  color: #77776c;
+  margin-bottom: 4px;
+}
+
+// =========================================
+// CARGA Y MENSAJES
+// =========================================
+
+.estado-carga {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  color: #52634f;
+
+  ion-spinner {
+    width: 38px;
+    height: 38px;
+    color: #176b4b;
+  }
+}
+
+.mensaje-error {
+  text-align: center;
+  padding: 20px;
+  font-weight: 600;
+}
+
+.sin-resultados {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 25px 10px;
+  color: #77776c;
+}
+
+// =========================================
+// ANIMACIONES
+// =========================================
+
+@keyframes aparecer-imagen {
+  from {
+    opacity: 0.55;
+    transform: scale(1.015);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// =========================================
+// ADAPTACIÓN PARA CELULARES
+// =========================================
+
+@media (max-width: 900px) {
+  .destinos-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .inicio-container {
+    padding: 26px 15px 24px;
+
+    h1 {
+      font-size: 30px;
+    }
+
+    p {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+  }
+
+  .destinos-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .destinos-container h2 {
+    font-size: 20px;
+  }
+
+  ion-card-title {
+    font-size: 13px;
+  }
+
+  ion-card-content {
+    padding: 5px 9px 11px;
+  }
+}
+
+// Una columna en dispositivos muy angostos.
+@media (max-width: 350px) {
+  .destinos-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+// =========================================
+// ACCESIBILIDAD
+// =========================================
+
+@media (prefers-reduced-motion: reduce) {
+  ion-card,
+  .imagen-card-container img,
+  .indicadores-galeria button {
+    transition: none;
+  }
+
+  .imagen-galeria {
+    animation: none;
+  }
+}
+
+// =========================================
+// AJUSTES DE DISEÑO Y CUADRÍCULA RESPONSIVA
+// =========================================
+
+// El título de la lista queda sobre una superficie clara para separarlo del mapa.
+.destinos-container h2 {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px 14px;
+  border-radius: 12px;
+  background: rgba(255, 248, 233, 0.94);
+  box-shadow: 0 3px 10px rgba(65, 49, 27, 0.12);
+}
+
+// La descripción principal gana tamaño y usa una tipografía más elegante.
+.inicio-container p {
+  font-family: Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.75;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+// En pantallas grandes se muestran cuatro tarjetas por fila.
+.destinos-container {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+// Las imágenes mantienen proporción y no se deforman.
+.imagen-card-container img {
+  aspect-ratio: 5 / 4;
+}
+
+// En pantallas medianas se muestran dos columnas.
+@media (max-width: 900px) {
+  .destinos-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// En celulares se mantienen dos columnas para aprovechar el espacio.
+@media (max-width: 480px) {
+  .destinos-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .inicio-container p {
+    font-size: 15px;
+  }
+
+  .destinos-container h2 {
+    font-size: 20px;
+  }
+}
+
+// En celulares muy angostos se utiliza una sola columna para evitar tarjetas comprimidas.
+@media (max-width: 350px) {
+  .destinos-container {
+    grid-template-columns: 1fr;
+  }
+}

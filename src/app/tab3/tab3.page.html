@@ -1,15 +1,102 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Tab 3 </ion-title>
+<!-- Encabezado de favoritos -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis favoritos ♥</ion-title>
   </ion-toolbar>
 </ion-header>
 
+<!-- Contenido principal -->
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <!-- Presentación -->
+  <div class="favoritos-intro">
+    <span class="subtitulo">TUS LUGARES PREFERIDOS</span>
+    <h1>Mis favoritos</h1>
+    <p>Guardá los destinos de Paraguay que más te gustan.</p>
+  </div>
+
+  <!-- Indicador de carga -->
+  <div class="estado-carga" *ngIf="cargando">
+    <p>Cargando tus favoritos...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <ion-text color="danger" *ngIf="error">
+    <p class="mensaje-error">{{ error }}</p>
+  </ion-text>
+
+  <!-- Lista de favoritos -->
+  <div class="favoritos-container" *ngIf="!cargando && !error">
+
+    <!-- Cantidad de favoritos -->
+    <h2>
+      Destinos guardados ({{ favoritos.length }})
+    </h2>
+
+    <ion-card *ngFor="let destino of favoritos">
+
+      <!-- Fotografía del destino -->
+      <div class="imagen-favorito">
+        <img
+          [src]="destino.imagen"
+          [alt]="destino.nombre"
+        />
+
+        <span class="etiqueta-favorito">
+          ♥ Favorito
+        </span>
+      </div>
+
+      <!-- Información del destino -->
+      <ion-card-header>
+        <ion-card-title>
+          {{ destino.nombre }}
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <p class="ubicacion-favorito">
+          {{ destino.ciudad }}, {{ destino.departamento }}
+        </p>
+
+        <p class="categoria-favorito">
+          {{ destino.categoria }}
+        </p>
+
+        <p class="descripcion-favorito">
+          {{ destino.descripcion }}
+        </p>
+
+        <!-- Quitar de favoritos -->
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="danger"
+          (click)="quitarFavorito(destino)">
+
+          ♥ Quitar de favoritos
+
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <!-- Mensaje cuando no existen favoritos -->
+    <div class="sin-favoritos" *ngIf="favoritos.length === 0">
+
+      <div class="corazon-vacio">♡</div>
+
+      <h2>Todavía no tenés favoritos</h2>
+
+      <p>
+        Explorá los destinos turísticos y presioná
+        el corazón para guardar tus lugares preferidos.
+      </p>
+
+    </div>
+
+  </div>
+
 </ion-content>

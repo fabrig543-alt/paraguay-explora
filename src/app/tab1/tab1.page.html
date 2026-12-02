@@ -1,15 +1,248 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Tab 1 </ion-title>
+<!-- Encabezado principal -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Paraguay Explora</ion-title>
   </ion-toolbar>
 </ion-header>
 
+<!-- Contenido principal -->
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <!-- Presentación -->
+  <div class="inicio-container">
+    <span class="subtitulo-inicio">TU PRÓXIMA AVENTURA</span>
+    <h1>Descubrí Paraguay</h1>
+    <p>Explorá los lugares más increíbles de nuestro país.</p>
+  </div>
+
+  <!-- Buscador -->
+  <ion-searchbar
+    placeholder="Buscar destinos..."
+    animated="true"
+    debounce="300"
+    (ionInput)="buscarDestino($event)">
+  </ion-searchbar>
+
+  <!-- Indicador de carga -->
+  <div class="estado-carga" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando destinos turísticos...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <ion-text color="danger" *ngIf="error">
+    <p class="mensaje-error">{{ error }}</p>
+  </ion-text>
+
+  <!-- Catálogo de destinos -->
+  <div class="destinos-container" *ngIf="!cargando && !error">
+
+    <h2>Destinos turísticos</h2>
+
+    <ion-card
+      *ngFor="let destino of destinosFiltrados"
+      button="true"
+      (click)="abrirDetalle(destino)"
+      [style.--destino-color]="obtenerColor(destino)">
+
+      <!-- Fotografía principal -->
+      <div class="imagen-card-container">
+        <img
+          [src]="destino.imagen"
+          [alt]="destino.nombre"
+          loading="eager"
+          decoding="async"
+        />
+
+        <span class="etiqueta-imagen">
+          {{ destino.categoria }}
+        </span>
+      </div>
+
+      <ion-card-header>
+        <ion-card-title>{{ destino.nombre }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="ubicacion-card">
+          {{ destino.ciudad }}, {{ destino.departamento }}
+        </p>
+
+        <p class="ver-detalle">
+          Descubrir destino <span>→</span>
+        </p>
+
+        <!-- Botón para agregar o quitar favoritos -->
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="danger"
+          (click)="$event.stopPropagation(); alternarFavorito(destino)">
+
+          {{ esFavorito(destino) ? '♥ Quitar de favoritos' : '♡ Agregar a favoritos' }}
+
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Sin resultados -->
+    <div class="sin-resultados" *ngIf="destinosFiltrados.length === 0">
+      <p>No se encontraron destinos con esa búsqueda.</p>
+    </div>
+
+  </div>
+
+  <!-- Ventana de detalles -->
+  <ion-modal
+    [isOpen]="detalleAbierto"
+    (didDismiss)="cerrarDetalle()"
+    class="detalle-modal">
+
+    <ng-template>
+
+      <!-- Encabezado personalizado -->
+      <ion-header class="detalle-header">
+        <ion-toolbar [style.--background]="colorDestino">
+          <ion-title>
+            {{ destinoSeleccionado?.nombre }}
+          </ion-title>
+
+          <ion-button
+            slot="end"
+            fill="clear"
+            color="light"
+            (click)="cerrarDetalle()">
+            Cerrar
+          </ion-button>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content
+        class="detalle-content"
+        *ngIf="destinoSeleccionado"
+        [style.--destino-color]="colorDestino">
+
+        <!-- Introducción de la ficha -->
+        <div class="detalle-portada">
+          <span class="detalle-etiqueta">DESCUBRÍ ESTE LUGAR</span>
+          <h1>{{ destinoSeleccionado.nombre }}</h1>
+          <p>
+            {{ destinoSeleccionado.ciudad }},
+            {{ destinoSeleccionado.departamento }}
+          </p>
+        </div>
+
+        <!-- Botón de favoritos dentro de los detalles -->
+        <div class="detalle-informacion">
+          <ion-button
+            expand="block"
+            fill="outline"
+            color="danger"
+            (click)="alternarFavorito(destinoSeleccionado)">
+
+            {{ esFavorito(destinoSeleccionado) ? '♥ Quitar de favoritos' : '♡ Agregar a favoritos' }}
+
+          </ion-button>
+        </div>
+
+        <!-- Galería de fotografías -->
+        <div class="galeria-container">
+
+          <div class="galeria-marco">
+
+            <img
+              [src]="imagenesGaleria[indiceImagen]"
+              [alt]="destinoSeleccionado.nombre + ' - fotografía ' + (indiceImagen + 1)"
+              class="imagen-galeria"
+            />
+
+            <ion-button
+              *ngIf="imagenesGaleria.length > 1"
+              class="flecha-galeria flecha-anterior"
+              fill="solid"
+              shape="round"
+              (click)="anteriorImagen()"
+              aria-label="Fotografía anterior">
+              ‹
+            </ion-button>
+
+            <ion-button
+              *ngIf="imagenesGaleria.length > 1"
+              class="flecha-galeria flecha-siguiente"
+              fill="solid"
+              shape="round"
+              (click)="siguienteImagen()"
+              aria-label="Fotografía siguiente">
+              ›
+            </ion-button>
+
+            <span class="contador-galeria">
+              {{ indiceImagen + 1 }} / {{ imagenesGaleria.length }}
+            </span>
+
+          </div>
+
+          <!-- Indicadores de posición -->
+          <div
+            class="indicadores-galeria"
+            *ngIf="imagenesGaleria.length > 1">
+
+            <button
+              *ngFor="let imagen of imagenesGaleria; let i = index"
+              type="button"
+              [class.activo]="indiceImagen === i"
+              (click)="seleccionarImagen(i)"
+              [attr.aria-label]="'Ver fotografía ' + (i + 1)">
+            </button>
+
+          </div>
+
+          <p class="texto-galeria" *ngIf="imagenesGaleria.length > 1">
+            Explorá las fotografías de este destino
+          </p>
+
+        </div>
+
+        <!-- Información del destino -->
+        <div class="detalle-informacion">
+
+          <div class="detalle-categoria">
+            <ion-badge>{{ destinoSeleccionado.categoria }}</ion-badge>
+          </div>
+
+          <h2>Sobre este destino</h2>
+
+          <p class="descripcion-detalle">
+            {{ destinoSeleccionado.descripcion }}
+          </p>
+
+          <!-- Información de ubicación -->
+          <div class="datos-ubicacion">
+
+            <div class="dato-ubicacion">
+              <span class="dato-icono">⌖</span>
+              <div>
+                <span class="dato-titulo">Departamento</span>
+                <strong>{{ destinoSeleccionado.departamento }}</strong>
+              </div>
+            </div>
+
+            <div class="dato-ubicacion">
+              <span class="dato-icono">⌂</span>
+              <div>
+                <span class="dato-titulo">Ciudad</span>
+                <strong>{{ destinoSeleccionado.ciudad }}</strong>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </ion-content>
+
+    </ng-template>
+  </ion-modal>
+
 </ion-content>
